@@ -58,6 +58,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Show all mood palettes at once",
     )
+    parser.add_argument(
+        "--random",
+        action="store_true",
+        help="Generate a random mood palette",
+    )
     return parser
 
 
@@ -67,7 +72,7 @@ def main() -> int:
 
     # --list: show available moods
     if args.list:
-        print("\n  🎨 Available mood families:\n")
+        print("\n  Available mood families:\n")
         for mood in list_moods():
             syns = get_synonyms(mood)
             sample = ", ".join(syns[:5])
@@ -83,10 +88,21 @@ def main() -> int:
             print(output)
         return 0
 
+    # --random: generate a random mood palette
+    if args.random:
+        import random
+        moods = list_moods()
+        random_mood = random.choice(moods)
+        palette = generate_palette(random_mood, variety_seed=args.seed)
+        output = _render(palette, args.format, args.compact)
+        print(f"  Random mood: {random_mood}\n")
+        print(output)
+        return 0
+
     # Need a mood
     if args.mood is None:
         parser.print_help()
-        print("\n  💡 Tip: Use --list to see all available moods.\n")
+        print("\n  Tip: Use --list to see all available moods.\n")
         return 1
 
     # Resolve mood and generate palette

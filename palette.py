@@ -176,6 +176,20 @@ BASE_PALETTES: dict[str, list[Color]] = {
         Color(255, 235, 59),  # Lemon Yellow
         Color(3, 169, 244),   # Pool Blue
     ],
+    "anxious": [
+        Color(255, 235, 59),  # Pale Yellow
+        Color(255, 255, 255), # White
+        Color(158, 158, 158), # Grey
+        Color(255, 255, 0),   # Bright Yellow
+        Color(255, 193, 7),   # Amber
+    ],
+    "confident": [
+        Color(13, 71, 161),   # Deep Blue
+        Color(255, 193, 7),   # Gold
+        Color(21, 101, 192),  # Royal Blue
+        Color(255, 215, 0),   # Bright Gold
+        Color(0, 0, 0),       # Black
+    ],
 }
 
 RESET = "\033[0m"
@@ -214,7 +228,7 @@ def generate_palette(mood: str, variety_seed: str | None = None) -> Palette:
 def render_terminal_palette(palette: Palette, compact: bool = False) -> str:
     """Render a palette as a colored terminal string."""
     lines = []
-    lines.append(f"\n  🎨 {palette.name.upper()} palette\n")
+    lines.append(f"\n  {palette.name.upper()} palette\n")
 
     if compact:
         # Single line of color blocks

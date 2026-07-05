@@ -1,4 +1,4 @@
-# 🎨 mood-light
+# mood-light
 
 > A mood ring for your terminal — type how you feel, get a beautiful color palette.
 
@@ -8,18 +8,19 @@ No API keys. No dependencies. Just pure terminal magic.
 
 ---
 
-## ✨ Features
+## Features
 
-- **12 mood families** — happy, sad, calm, energetic, romantic, mysterious, creative, angry, hopeful, cozy, focused, playful
+- **14 mood families** — happy, sad, calm, energetic, romantic, mysterious, creative, angry, hopeful, cozy, focused, playful, anxious, confident
 - **Fuzzy mood matching** — type "blissful" and it knows you mean "happy"
 - **Multiple output formats** — terminal preview, CSS variables, SCSS variables, JSON
 - **Variety seeds** — generate different variations of the same mood palette
+- **Random mode** — get a surprise palette with --random flag
 - **Zero dependencies** — pure Python 3.10+, no pip install needed
 - **Beautiful terminal output** — full 24-bit color previews right in your shell
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ```bash
 # Clone the repo
@@ -37,15 +38,13 @@ ln -s "$(pwd)/mood_light.py" ~/.local/bin/mood-light
 
 ---
 
-## 📖 Usage
+## Usage
 
 ### Basic — just type how you feel
 
 ```bash
 ./mood_light.py happy
 ```
-
-![terminal output showing a happy palette with yellow, orange, coral, purple, and blue]
 
 ### List all available moods
 
@@ -100,6 +99,14 @@ Output:
 
 Same mood, different palettes — the seed shifts colors deterministically.
 
+### Random palette
+
+```bash
+./mood_light.py --random
+```
+
+Get a surprise palette from a randomly selected mood.
+
 ### Show all palettes at once
 
 ```bash
@@ -114,7 +121,7 @@ Same mood, different palettes — the seed shifts colors deterministically.
 
 ---
 
-## 🎯 Mood Families
+## Mood Families
 
 | Mood | Example Triggers | Vibe |
 |------|-----------------|------|
@@ -130,12 +137,14 @@ Same mood, different palettes — the seed shifts colors deterministically.
 | `cozy` | warm, snug, hygge, comfortable | Earth tones & taupe |
 | `focused` | determined, sharp, disciplined | Clear blues & indigo |
 | `playful` | fun, silly, goofy, whimsical | Bright & bubbly |
+| `anxious` | worried, nervous, tense, uneasy | Muted yellows & greys |
+| `confident` | assured, bold, self-assured, empowered | Strong blues & golds |
 
 Any synonym works — the fuzzy matcher handles typos and variations automatically!
 
 ---
 
-## 🛠️ How It Works
+## How It Works
 
 1. **Mood Resolution** — Your input word is matched against 100+ emotion synonyms using fuzzy string matching
 2. **Palette Selection** — The matched mood family selects a curated 5-color palette
@@ -144,13 +153,12 @@ Any synonym works — the fuzzy matcher handles typos and variations automatical
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Here are some ideas:
 
-- Add more mood families (e.g., "anxious", "bored", "confident")
+- Add more mood families
 - Add more output formats (Tailwind config, Adobe Swase, GIMP palette)
-- Add a `--random` flag for surprise palettes
 - Add a `--blend` flag to mix two moods together
 - Add wallpaper/image generation from palettes
 
@@ -168,6 +176,6 @@ python3 mood_light.py --list
 
 ---
 
-## 📄 License
+## License
 
-MIT License — use it, modify it, share it. Make something beautiful. 🎨
+MIT License — use it, modify it, share it. Make something beautiful.

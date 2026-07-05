@@ -70,6 +70,16 @@ MOOD_SYNONYMS: dict[str, list[str]] = {
         "mischievous", "lighthearted", "carefree", "spontaneous",
         "adventurous", "bubbly", "whimsical", "quirky",
     ],
+    "anxious": [
+        "anxious", "worried", "nervous", "tense", "uneasy", "restless",
+        "jittery", "on edge", "apprehensive", "fretful", "panicky",
+        "stressed", "overwhelmed", "fidgety", "edgy",
+    ],
+    "confident": [
+        "confident", "assured", "bold", "self-assured", "empowered",
+        "certain", "poised", "strong", "determined", "fearless",
+        "unwavering", "assertive", "resolute", "tenacious",
+    ],
 }
 
 # Build a flat lookup: synonym → canonical mood
